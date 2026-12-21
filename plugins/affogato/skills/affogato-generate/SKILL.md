@@ -4,7 +4,7 @@ description: Generate images, video and audio with Affogato (affogato.ai) from a
 license: MIT
 metadata:
   author: Affogato
-  version: "0.1.0"
+  version: "0.2.0"
   homepage: https://affogato.ai/developers
 ---
 
@@ -49,6 +49,37 @@ Two ways in:
 Statuses: `queued → processing → succeeded | failed | cancelled`. Failed and
 cancelled generations are refunded in full. A 429 carries `Retry-After`;
 back off and retry.
+
+## Job recipes
+
+For a named outcome, use the recipe skill; come back here for anything else.
+
+| Job | Skill |
+|---|---|
+| Product photo → video ad | `affogato-ugc-ad-video` |
+| Script → presenter video | `affogato-talking-head` |
+| Product photo → scene set | `affogato-product-photos` |
+| N ad variants inside a budget | `affogato-ad-variations` |
+| Same character across images and video | `affogato-consistent-character` |
+| Voiceover, dubbing, lipsync | `affogato-voiceover-lipsync` |
+| Professional headshots | `affogato-headshots` |
+| Storyboard → multi-shot video | `affogato-storyboard-to-video` |
+
+## Parameters: do not guess
+
+`estimate` runs the same validation as `generate` and costs nothing, so a
+wrong parameter is caught before any spend.
+
+- Send only parameters the model publishes. An unknown one is refused with
+  the list of accepted names.
+- Aspect ratio: trust `capabilities.supported_aspects`. Some rows list more
+  values in the `aspect_ratio` enum than they accept; the Nano Banana models
+  take `1:1`, `16:9`, `9:16`, `4:3`, `3:4` and refuse `4:5` and `3:2`.
+- Duration: use a value from `capabilities.supported_durations`. Kling takes
+  5, 10 or 15; Gemini Omni Flash any integer 3–15; Seedance 2.5 any integer
+  4–30.
+- On the generic path the first frame of an image-to-video model is
+  `start_image` and native sound is `generate_audio`.
 
 ## Rules of thumb
 

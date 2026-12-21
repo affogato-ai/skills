@@ -1,8 +1,9 @@
 # Affogato skills
 
-Agent skills and a Claude Code plugin for [Affogato](https://affogato.ai): generate
-images, video and audio with every model Affogato serves, from Claude Code, Cursor,
-Codex and any agent that reads [Agent Skills](https://agentskills.io).
+Agent skills and a Claude Code plugin for [Affogato](https://affogato.ai): make video
+ads, product photos, talking heads, headshots, voiceovers and multi-shot videos, or
+generate with any model Affogato serves, from Claude Code, Cursor, Codex and any agent
+that reads [Agent Skills](https://agentskills.io).
 
 ## Install
 
@@ -35,10 +36,25 @@ plans) and `export AFFOGATO_API_KEY=afg_...`.
 
 ## Skills
 
-| Skill | What it does |
-|---|---|
-| `affogato-generate` | List models, quote credits, generate, wait, download; upload inputs. Works with the MCP server or an API key (`scripts/affogato.py`, stdlib only). |
-| `affogato-studios` | One-call studio outcomes: lipsync, text-to-speech, talking heads, headshots, cast swaps, try-ons, product ad shots (`/v1/studios/*` or the MCP studio tools). |
+Each skill is a recipe for one job: the tool sequence, the model to pick, the
+parameter values that are valid, a credit quote and a confirm step before
+anything is spent.
+
+| Job | Skill | What you get |
+|---|---|---|
+| Video ad from a product photo | `affogato-ugc-ad-video` | A three-scene product film (1:1, 9:16 or 16:9, 3–30 s), or a UGC-style clip of a person with the product. |
+| Presenter video from a script | `affogato-talking-head` | A person on a set speaking your script: still, voice, then video. |
+| Product photo set | `affogato-product-photos` | One product photo in several scene templates, plus custom scenes. |
+| Ad variations in bulk | `affogato-ad-variations` | N image or video variants, quoted up front and run in waves inside a credit budget. |
+| Same character everywhere | `affogato-consistent-character` | A saved character across images and video. |
+| Voiceover and lipsync | `affogato-voiceover-lipsync` | Speech from text in library voices, and a video lipsynced to it. |
+| Professional headshots | `affogato-headshots` | Headshots from one photo in curated styles (corporate, tech, creative and more). |
+| Multi-shot video | `affogato-storyboard-to-video` | Keyframes per shot, approved, then animated and joined. |
+| Anything else | `affogato-generate` | The low-level path: list models, quote credits, generate, wait, download; upload inputs. Works with the MCP server or an API key (`scripts/affogato.py`, stdlib only). |
+| Studio reference | `affogato-studios` | One-table reference for the studio tools and `/v1/studios/*` verbs. |
+
+Generations spend the credits of the connected Affogato workspace (a paid or
+topped-up one). Every recipe quotes first and asks before spending.
 
 ## Links
 
