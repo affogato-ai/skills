@@ -1,13 +1,30 @@
 {
   "name": "affogato",
-  "version": "0.1.0",
-  "description": "Generate images, video and audio with Affogato (affogato.ai): list models, quote credits, generate, wait, download, plus the Affogato MCP server.",
-  "author": { "name": "Affogato", "url": "https://affogato.ai" },
+  "version": "0.2.0",
+  "description": "Make ads, product photos, talking heads, headshots, voiceovers and multi-shot videos with Affogato (affogato.ai): job recipes that quote credits first, plus the Affogato MCP server.",
+  "author": {
+    "name": "Affogato",
+    "url": "https://affogato.ai"
+  },
   "homepage": "https://affogato.ai/developers",
   "repository": "https://github.com/affogato-ai/skills",
   "license": "MIT",
-  "keywords": ["affogato", "image generation", "video generation", "text to speech", "mcp"],
+  "keywords": [
+    "affogato",
+    "image generation",
+    "video generation",
+    "text to speech",
+    "product photos",
+    "ugc ads",
+    "talking head",
+    "headshots",
+    "lipsync",
+    "mcp"
+  ],
   "mcpServers": {
-    "affogato": { "type": "http", "url": "https://api.affogato.ai/mcp" }
+    "affogato": {
+      "type": "http",
+      "url": "https://api.affogato.ai/mcp"
+    }
   }
 }

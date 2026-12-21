@@ -4,7 +4,7 @@ description: Use Affogato's studio tools from an agent in one call each — lips
 license: MIT
 metadata:
   author: Affogato
-  version: "0.1.0"
+  version: "0.2.0"
   homepage: https://affogato.ai/developers
 ---
 
@@ -28,6 +28,10 @@ Inputs are **file ids**: upload with `POST /v1/files` (multipart) or
 | Cast swap | `cast_swap` / `/studios/cast-swap` | `source_video_file` (4–30 s), `subjects[{photos}]` | per subject `kind` person·object, `label`, `slot` left·center·right·main, `placement`; `notes`; `resolution` |
 | Try-on | `try_on` / `/studios/try-on` | `garment_files` (1–4) | `person_file` (else describe: `gender`, `age`, `build`), `notes`, `aspect` |
 | Product ad shot | `product_shot` / `/studios/product-shot` | `product_file`, `template_key` from `list_product_templates` | `brief` (offer copy, direction), `aspect` 1:1·4:5·9:16·16:9, `num_images` |
+
+For a step-by-step recipe with valid values, see the job skills:
+`affogato-talking-head`, `affogato-voiceover-lipsync`, `affogato-headshots`,
+`affogato-product-photos`, `affogato-ugc-ad-video`.
 
 ## Costs and confirmation
 
